@@ -17,7 +17,7 @@ export type RadioAnswerOptions = {
 export type AnswerOptions =
 	| BoolAnswerOptions
 	| MultiAnswerOptions
-	| ExamplesAnswerOptions;
+	| RadioAnswerOptions;
 
 export const AnswerOptions = {
 	bool: (
@@ -30,7 +30,7 @@ export const AnswerOptions = {
 		type: "multi",
 		options,
 	}),
-	examples: (options: string[]): ExamplesAnswerOptions => ({
+	examples: (options: string[]): RadioAnswerOptions => ({
 		type: "radio",
 		options,
 	}),
