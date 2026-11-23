@@ -1,0 +1,683 @@
+{
+  "sidewalks_missing_material": [
+    {
+      "id": "SSW006915",
+      "location": "Along CLIFFD010",
+      "street_segment": "CLIFFD010",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.065832,
+      "lng": -121.275794,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW007129",
+      "location": "Along BUTLMK180",
+      "street_segment": "BUTLMK180",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.085612,
+      "lng": -121.263374,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW007155",
+      "location": "Along NEFFRD060",
+      "street_segment": "NEFFRD060",
+      "street_class": "MINA",
+      "current_material": "MISSING",
+      "lat": 44.065821,
+      "lng": -121.273492,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW007169",
+      "location": "Along PURCEL090",
+      "street_segment": "PURCEL090",
+      "street_class": "C",
+      "current_material": "MISSING",
+      "lat": 44.065911,
+      "lng": -121.273733,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW007178",
+      "location": "Along NEFFRD050",
+      "street_segment": "NEFFRD050",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.065796,
+      "lng": -121.274334,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW007497",
+      "location": "Along BROOKW055",
+      "street_segment": "BROOKW055",
+      "street_class": "MINA",
+      "current_material": "MISSING",
+      "lat": 44.024457,
+      "lng": -121.324691,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005794",
+      "location": "Along LEMHIP090",
+      "street_segment": "LEMHIP090",
+      "street_class": "C",
+      "current_material": "MISSING",
+      "lat": 44.058098,
+      "lng": -121.344375,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW011250",
+      "location": "Along BROOKW060",
+      "street_segment": "BROOKW060",
+      "street_class": "MINA",
+      "current_material": "MISSING",
+      "lat": 44.023432,
+      "lng": -121.325703,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW011963",
+      "location": "Along Private",
+      "street_segment": "Private",
+      "street_class": null,
+      "current_material": "MISSING",
+      "lat": 44.109202,
+      "lng": -121.277739,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW012155",
+      "location": "Along TALUSP008",
+      "street_segment": "TALUSP008",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.114089,
+      "lng": -121.278769,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005898",
+      "location": "Along DOGWOO030",
+      "street_segment": "DOGWOO030",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.070903,
+      "lng": -121.254293,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005915",
+      "location": "Along REDOAK050",
+      "street_segment": "REDOAK050",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.0718,
+      "lng": -121.253814,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005917",
+      "location": "Along ALTURA020",
+      "street_segment": "ALTURA020",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.071,
+      "lng": -121.255343,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005936",
+      "location": "Along DOGWOO030",
+      "street_segment": "DOGWOO030",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.070759,
+      "lng": -121.254547,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005939",
+      "location": "Along REDOAK040",
+      "street_segment": "REDOAK040",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.071647,
+      "lng": -121.256852,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW005984",
+      "location": "Along REDOAK040",
+      "street_segment": "REDOAK040",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.071795,
+      "lng": -121.255146,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010734",
+      "location": "Along KILBOU040",
+      "street_segment": "KILBOU040",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.118057,
+      "lng": -121.284792,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010736",
+      "location": "Along HUNTER050",
+      "street_segment": "HUNTER050",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.118938,
+      "lng": -121.285027,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010737",
+      "location": "Along WELLIN010",
+      "street_segment": "WELLIN010",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.1156,
+      "lng": -121.284132,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010739",
+      "location": "Along WELLIN020",
+      "street_segment": "WELLIN020",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.116876,
+      "lng": -121.284132,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010741",
+      "location": "Along HUNTER050",
+      "street_segment": "HUNTER050",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.118357,
+      "lng": -121.285755,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010742",
+      "location": "Along KILBOU040",
+      "street_segment": "KILBOU040",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.117999,
+      "lng": -121.284553,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW006092",
+      "location": "Along COOLEY030",
+      "street_segment": "COOLEY030",
+      "street_class": "MINA",
+      "current_material": "MISSING",
+      "lat": 44.10939,
+      "lng": -121.305596,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010749",
+      "location": "Along COOLEY100",
+      "street_segment": "COOLEY100",
+      "street_class": "MINA",
+      "current_material": "MISSING",
+      "lat": 44.10918,
+      "lng": -121.291011,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    },
+    {
+      "id": "SSW010756",
+      "location": "Along KILBOU010",
+      "street_segment": "KILBOU010",
+      "street_class": "R",
+      "current_material": "MISSING",
+      "lat": 44.116309,
+      "lng": -121.285504,
+      "issue": "Sidewalk exists (PRESENT) but surface material is completely unspecified."
+    }
+  ],
+  "crosswalks_missing_signals": [
+    {
+      "id": "SCW018483",
+      "location": "Crosses SHIELD010",
+      "road_crossed": "SHIELD010",
+      "type": "unmarked",
+      "lat": 44.065638,
+      "lng": -121.356669,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018485",
+      "location": "Crosses SHIELD010",
+      "road_crossed": "SHIELD010",
+      "type": "unmarked",
+      "lat": 44.065628,
+      "lng": -121.355714,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018487",
+      "location": "Crosses MTWASH114",
+      "road_crossed": "MTWASH114",
+      "type": "unmarked",
+      "lat": 44.086431,
+      "lng": -121.322396,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018489",
+      "location": "Crosses FAIRFI090",
+      "road_crossed": "FAIRFI090",
+      "type": "unmarked",
+      "lat": 44.028525,
+      "lng": -121.293158,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018491",
+      "location": "Crosses FAIRFI090",
+      "road_crossed": "FAIRFI090",
+      "type": "unmarked",
+      "lat": 44.027925,
+      "lng": -121.293306,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018493",
+      "location": "Crosses SHIELD012",
+      "road_crossed": "SHIELD012",
+      "type": "unmarked",
+      "lat": 44.065616,
+      "lng": -121.354599,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018495",
+      "location": "Crosses ARIZON020",
+      "road_crossed": "ARIZON020",
+      "type": "unmarked",
+      "lat": 44.051565,
+      "lng": -121.314098,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018497",
+      "location": "Crosses HURITA010",
+      "road_crossed": "HURITA010",
+      "type": "unmarked",
+      "lat": 44.039913,
+      "lng": -121.261528,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018499",
+      "location": "Crosses DESERT020",
+      "road_crossed": "DESERT020",
+      "type": "unmarked",
+      "lat": 44.090837,
+      "lng": -121.276762,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018501",
+      "location": "Crosses DESERT020",
+      "road_crossed": "DESERT020",
+      "type": "unmarked",
+      "lat": 44.090265,
+      "lng": -121.276912,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018503",
+      "location": "Crosses ROCKPA010",
+      "road_crossed": "ROCKPA010",
+      "type": "unmarked",
+      "lat": 44.091306,
+      "lng": -121.274869,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018505",
+      "location": "Crosses ROCKPA010",
+      "road_crossed": "ROCKPA010",
+      "type": "unmarked",
+      "lat": 44.090837,
+      "lng": -121.276573,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018507",
+      "location": "Crosses DESERT030",
+      "road_crossed": "DESERT030",
+      "type": "unmarked",
+      "lat": 44.090972,
+      "lng": -121.276781,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018509",
+      "location": "Crosses BLANCA010",
+      "road_crossed": "BLANCA010",
+      "type": "unmarked",
+      "lat": 44.093313,
+      "lng": -121.289716,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018511",
+      "location": "Crosses BLANCA010",
+      "road_crossed": "BLANCA010",
+      "type": "unmarked",
+      "lat": 44.0931,
+      "lng": -121.292455,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018513",
+      "location": "Crosses WHITED010",
+      "road_crossed": "WHITED010",
+      "type": "unmarked",
+      "lat": 44.022811,
+      "lng": -121.293093,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018515",
+      "location": "Crosses WHITED010",
+      "road_crossed": "WHITED010",
+      "type": "unmarked",
+      "lat": 44.022808,
+      "lng": -121.290075,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018517",
+      "location": "Crosses MTWASH116",
+      "road_crossed": "MTWASH116",
+      "type": "unmarked",
+      "lat": 44.086645,
+      "lng": -121.322563,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018520",
+      "location": "Crosses MTWASH116",
+      "road_crossed": "MTWASH116",
+      "type": "unmarked",
+      "lat": 44.087386,
+      "lng": -121.325001,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018522",
+      "location": "Crosses SOFTDR040",
+      "road_crossed": "SOFTDR040",
+      "type": "unmarked",
+      "lat": 44.050843,
+      "lng": -121.271273,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018524",
+      "location": "Crosses SOFTDR040",
+      "road_crossed": "SOFTDR040",
+      "type": "unmarked",
+      "lat": 44.050357,
+      "lng": -121.272909,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018526",
+      "location": "Crosses BRICKY030",
+      "road_crossed": "BRICKY030",
+      "type": "unmarked",
+      "lat": 44.073971,
+      "lng": -121.364358,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018528",
+      "location": "Crosses KRETCH010",
+      "road_crossed": "KRETCH010",
+      "type": "unmarked",
+      "lat": 44.073808,
+      "lng": -121.3643,
+      "issue": "Crosswalk is recorded as 'unmarked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018530",
+      "location": "Crosses GALVES070",
+      "road_crossed": "GALVES070",
+      "type": "marked",
+      "lat": 44.056642,
+      "lng": -121.332213,
+      "issue": "Crosswalk is recorded as 'marked' but signalized and signed status are both NULL."
+    },
+    {
+      "id": "SCW018532",
+      "location": "Crosses GALVES070",
+      "road_crossed": "GALVES070",
+      "type": "marked",
+      "lat": 44.056672,
+      "lng": -121.333506,
+      "issue": "Crosswalk is recorded as 'marked' but signalized and signed status are both NULL."
+    }
+  ],
+  "curb_ramps_pending_compliance": [
+    {
+      "id": "SRMP00139",
+      "intersection": "OGDEN & 9TH",
+      "direction": "SE",
+      "lat": 44.063189,
+      "lng": -121.324741,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP01391",
+      "intersection": "SHEVLIN PARK & MT WASHINGTON",
+      "direction": "NW S",
+      "lat": 44.068059,
+      "lng": -121.355631,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP01390",
+      "intersection": "SHEVLIN PARK & MT WASHINGTON",
+      "direction": "SW N",
+      "lat": 44.067948,
+      "lng": -121.35575,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP01392",
+      "intersection": "SHEVLIN PARK & MT WASHINGTON",
+      "direction": "NW E",
+      "lat": 44.068118,
+      "lng": -121.355374,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP01476",
+      "intersection": "SHEVLIN PARK & MT WASHINGTON",
+      "direction": "NE W",
+      "lat": 44.068074,
+      "lng": -121.355215,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP01477",
+      "intersection": "SHEVLIN PARK & MT WASHINGTON",
+      "direction": "NE S",
+      "lat": 44.067853,
+      "lng": -121.355021,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP01394",
+      "intersection": "SHEVLIN PARK & MT WASHINGTON",
+      "direction": "SE N",
+      "lat": 44.067724,
+      "lng": -121.355073,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05017",
+      "intersection": "15TH & KNOLL",
+      "direction": "NE",
+      "lat": 44.050381,
+      "lng": -121.333506,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05018",
+      "intersection": "15TH & KNOLL",
+      "direction": "SE N",
+      "lat": 44.050294,
+      "lng": -121.333506,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05063",
+      "intersection": "GLOUCESTER & LANCASTER",
+      "direction": "NE",
+      "lat": 44.091345,
+      "lng": -121.296528,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05839",
+      "intersection": "LANCASTER & AVRO",
+      "direction": "NE",
+      "lat": 44.091874,
+      "lng": -121.296693,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05064",
+      "intersection": "GLOUCESTER & BOYD ACRES",
+      "direction": "NW",
+      "lat": 44.091538,
+      "lng": -121.295779,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05065",
+      "intersection": "GLOUCESTER & BOYD ACRES",
+      "direction": "SW",
+      "lat": 44.091344,
+      "lng": -121.295833,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05072",
+      "intersection": "HUNNELL & LOCO",
+      "direction": "SE",
+      "lat": 44.112757,
+      "lng": -121.298648,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05538",
+      "intersection": "BLENHEIM & GLOUCESTER",
+      "direction": "SW",
+      "lat": 44.091106,
+      "lng": -121.297224,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05539",
+      "intersection": "BLENHEIM & GLOUCESTER",
+      "direction": "SE",
+      "lat": 44.091093,
+      "lng": -121.297129,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05580",
+      "intersection": "SIMPSON & COLORADO",
+      "direction": "SW N",
+      "lat": 44.047695,
+      "lng": -121.323457,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05581",
+      "intersection": "SIMPSON & COLORADO",
+      "direction": "SW E",
+      "lat": 44.047432,
+      "lng": -121.323156,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05582",
+      "intersection": "SIMPSON & COLORADO",
+      "direction": "SE W",
+      "lat": 44.047427,
+      "lng": -121.322945,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05583",
+      "intersection": "SIMPSON & COLORADO",
+      "direction": "SE N",
+      "lat": 44.047581,
+      "lng": -121.322641,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05664",
+      "intersection": "BRADBURY & ALLEN",
+      "direction": "NW",
+      "lat": 44.049415,
+      "lng": -121.323565,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05665",
+      "intersection": "BRADBURY & ALLEN",
+      "direction": "NE",
+      "lat": 44.049527,
+      "lng": -121.32347,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05857",
+      "intersection": "BRADBURY & CROWELL",
+      "direction": "SW",
+      "lat": 44.04963,
+      "lng": -121.323344,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP05666",
+      "intersection": "BRADBURY & CROWELL",
+      "direction": "NW",
+      "lat": 44.049443,
+      "lng": -121.323565,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    },
+    {
+      "id": "SRMP00378",
+      "intersection": "RIVERSIDE & SHASTA",
+      "direction": "NW",
+      "lat": 44.052896,
+      "lng": -121.322292,
+      "issue": "ADA compliance status is marked 'PEN' (Pending field verification of ramp and truncated domes)."
+    }
+  ]
+}

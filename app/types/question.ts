@@ -1,4 +1,5 @@
 import type AnswerOptions from "./answers";
+import type { QuestionKind } from "../config/features";
 
 export type QuestionType = "bool" | "multi" | "examples";
 
@@ -12,6 +13,7 @@ export type Coordinates = {
 export type QuestionRecord = {
   id: string; // UUID
   question: string;
+  category: QuestionKind; // Feature flag category / kind
   question_type: QuestionType;
   options: string[];
   lat: number;
@@ -35,6 +37,7 @@ export type AnswerRecord = {
 export type QuestionItem = {
   id: string;
   question: string;
+  category: QuestionKind;
   answerOptions: AnswerOptions;
   coordinates: Coordinates;
   osmId?: string;
