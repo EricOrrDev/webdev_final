@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import QuestionBox from "./components/questionBox";
+import StreetView from "./components/streetView";
 import AnswerOptions from "./types/answers";
 import type { QuestionRecord } from "./types/question";
 
@@ -90,36 +91,44 @@ export default function Home() {
   };
 
   return (
-    <main
-      className="relative min-h-screen w-full bg-cover bg-center flex flex-col justify-between p-6 select-none overflow-hidden"
-      style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)), url('https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=1920&q=80')`,
-      }}
-    >
-      {/* Top Bar / Navigation Mock */}
-      <header className="flex flex-wrap items-center justify-between gap-4 text-white z-10">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 bg-blue-950/70 px-2.5 py-1 rounded-full border border-blue-800">
-            OpenStreetMap QA Viewer
-          </span>
-          <h1 className="text-2xl font-bold mt-1 drop-shadow-md">
-            Street View Inspection
-          </h1>
-          <p className="text-xs text-slate-300 drop-shadow">
+    <main className="relative min-h-screen w-full bg-slate-950 flex flex-col justify-between p-6 select-none overflow-hidden">
+      {/* 360° Google Street View Canvas (Full Screen Background) */}
+      {currentQ && (
+        <StreetView
+          key={currentQ.id}
+          lat={currentQ.lat}
+          lng={currentQ.lng}
+          heading={currentQ.heading}
+          pitch={currentQ.pitch}
+        />
+      )}
+
+      {/* Top Bar / Navigation Overlay */}
+      <header className="relative z-20 flex flex-wrap items-center justify-between gap-4 text-white pointer-events-auto">
+        <div className="bg-slate-900/80 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10 shadow-lg">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400 bg-blue-950/80 px-2 py-0.5 rounded-full border border-blue-800">
+              OpenStreetMap QA
+            </span>
+            <span className="text-xs text-slate-400">
+              {currentQ ? `Question ${currentIndex + 1} of ${questions.length}` : "Loading..."}
+            </span>
+          </div>
+          <p className="text-xs text-slate-300 mt-1 font-mono">
             {currentQ ? (
               <>
-                Location Coordinates: {currentQ.lat.toFixed(4)}° N, {currentQ.lng.toFixed(4)}° W
-                {currentQ.osm_id && ` • OSM: ${currentQ.osm_id}`}
+                📍 {currentQ.lat.toFixed(4)}°, {currentQ.lng.toFixed(4)}°
+                {currentQ.osm_id && ` (${currentQ.osm_id})`}
               </>
             ) : (
-              "Loading locations..."
+              "Loading coordinates..."
             )}
           </p>
         </div>
 
         {/* Progress Pills */}
         {questions.length > 0 && (
-          <div className="flex items-center gap-1.5 bg-slate-900/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+          <div className="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/10 shadow-lg">
             {questions.map((_, i) => (
               <span
                 key={i}
@@ -128,7 +137,7 @@ export default function Home() {
                     ? "w-6 bg-blue-400"
                     : i < currentIndex || isFinished
                     ? "w-2 bg-emerald-400"
-                    : "w-2 bg-white/30"
+                    : "w-2 bg-white/20"
                 }`}
               />
             ))}
@@ -136,18 +145,11 @@ export default function Home() {
         )}
       </header>
 
-      {/* Simulated Street View Center Canvas Indicator */}
-      <div className="flex-1 flex items-center justify-center pointer-events-none">
-        <div className="bg-black/40 text-slate-200 px-4 py-2 rounded-full text-xs uppercase tracking-widest backdrop-blur-md border border-white/10 shadow-lg">
-          Google Street View Simulation
-        </div>
-      </div>
-
       {/* ALWAYS CENTERED IN THE MIDDLE BOTTOM */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4 flex flex-col items-center pointer-events-auto">
         {loading ? (
-          <div className="rounded-2xl bg-white/80 backdrop-blur-md p-5 text-center text-slate-700 shadow-xl border border-white/40">
-            <p className="text-sm font-medium animate-pulse">Loading questions from API...</p>
+          <div className="rounded-2xl bg-slate-900/85 backdrop-blur-md p-5 text-center text-white shadow-xl border border-white/20">
+            <p className="text-sm font-medium animate-pulse">Loading location from OpenStreetMap...</p>
           </div>
         ) : !isFinished && currentQ && currentAnswerOptions ? (
           <QuestionBox
