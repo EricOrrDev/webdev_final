@@ -1,63 +1,85 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import QuestionBox from "./components/questionBox";
 import AnswerOptions from "./types/answers";
-
-// Sample OpenStreetMap QA questions queue
-const SAMPLE_QUESTIONS = [
-  {
-    id: "sidewalk-surface",
-    question: "Is this sidewalk concrete or asphalt?",
-    options: AnswerOptions.multi([
-      "Concrete",
-      "Asphalt",
-      "Brick / Pavers",
-      "Gravel / Unpaved",
-    ]),
-  },
-  {
-    id: "aps-signal",
-    question: "Is there an APS (Accessible Pedestrian Signal) at this crosswalk?",
-    options: AnswerOptions.bool(["Yes", "No"]),
-  },
-  {
-    id: "curb-ramp",
-    question: "Is there a detectable tactile paving / bump tile on this curb ramp?",
-    options: AnswerOptions.bool(["Yes", "No"]),
-  },
-  {
-    id: "crosswalk-type",
-    question: "What type of crosswalk markings are present?",
-    options: AnswerOptions.multi([
-      "Continental (zebra stripes)",
-      "Standard (parallel lines)",
-      "Ladder / Dashed",
-      "No markings visible",
-    ]),
-  },
-];
+import type { QuestionRecord } from "./types/question";
 
 export default function Home() {
+  const [questions, setQuestions] = useState<QuestionRecord[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [recordedAnswers, setRecordedAnswers] = useState<
-    Array<{ question: string; answer: string }>
+    Array<{ question: string; answer: string; verified?: boolean }>
   >([]);
   const [isFinished, setIsFinished] = useState(false);
 
-  const currentQ = SAMPLE_QUESTIONS[currentIndex];
+  // Fetch questions from API route
+  useEffect(() => {
+    async function loadQuestions() {
+      try {
+        setLoading(true);
+        const res = await fetch("/api/questions");
+        const data = await res.json();
+        if (data.questions && Array.isArray(data.questions)) {
+          setQuestions(data.questions);
+        }
+      } catch (err) {
+        console.error("Failed to load questions from /api/questions:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadQuestions();
+  }, []);
 
-  const handleSubmitAnswer = (answer: string) => {
-    const updated = [
-      ...recordedAnswers,
-      { question: currentQ.question, answer },
-    ];
-    setRecordedAnswers(updated);
+  const currentQ = questions[currentIndex];
 
-    if (currentIndex + 1 < SAMPLE_QUESTIONS.length) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
-      setIsFinished(true);
+  // Convert current question record to AnswerOptions type
+  const currentAnswerOptions = useMemo(() => {
+    if (!currentQ) return null;
+    if (currentQ.question_type === "bool") {
+      const opts = currentQ.options.length >= 2
+        ? ([currentQ.options[0], currentQ.options[1]] as const)
+        : (["Yes", "No"] as const);
+      return AnswerOptions.bool(opts);
+    }
+    return AnswerOptions.multi(currentQ.options);
+  }, [currentQ]);
+
+  // Handle submitting an answer to /api/answers
+  const handleSubmitAnswer = async (answer: string) => {
+    if (!currentQ || submitting) return;
+
+    try {
+      setSubmitting(true);
+      const res = await fetch("/api/answers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId: currentQ.id,
+          answer,
+        }),
+      });
+
+      const result = await res.json();
+      const verified = result?.verification?.verified ?? false;
+
+      setRecordedAnswers((prev) => [
+        ...prev,
+        { question: currentQ.question, answer, verified },
+      ]);
+
+      if (currentIndex + 1 < questions.length) {
+        setCurrentIndex((prev) => prev + 1);
+      } else {
+        setIsFinished(true);
+      }
+    } catch (err) {
+      console.error("Failed to submit answer to /api/answers:", err);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -84,25 +106,34 @@ export default function Home() {
             Street View Inspection
           </h1>
           <p className="text-xs text-slate-300 drop-shadow">
-            Location: 4th Ave & Pine St, Seattle, WA (47.6101° N, 122.3370° W)
+            {currentQ ? (
+              <>
+                Location Coordinates: {currentQ.lat.toFixed(4)}° N, {currentQ.lng.toFixed(4)}° W
+                {currentQ.osm_id && ` • OSM: ${currentQ.osm_id}`}
+              </>
+            ) : (
+              "Loading locations..."
+            )}
           </p>
         </div>
 
         {/* Progress Pills */}
-        <div className="flex items-center gap-1.5 bg-slate-900/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-          {SAMPLE_QUESTIONS.map((_, i) => (
-            <span
-              key={i}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === currentIndex && !isFinished
-                  ? "w-6 bg-blue-400"
-                  : i < currentIndex || isFinished
-                  ? "w-2 bg-emerald-400"
-                  : "w-2 bg-white/30"
-              }`}
-            />
-          ))}
-        </div>
+        {questions.length > 0 && (
+          <div className="flex items-center gap-1.5 bg-slate-900/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+            {questions.map((_, i) => (
+              <span
+                key={i}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === currentIndex && !isFinished
+                    ? "w-6 bg-blue-400"
+                    : i < currentIndex || isFinished
+                    ? "w-2 bg-emerald-400"
+                    : "w-2 bg-white/30"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </header>
 
       {/* Simulated Street View Center Canvas Indicator */}
@@ -114,13 +145,17 @@ export default function Home() {
 
       {/* ALWAYS CENTERED IN THE MIDDLE BOTTOM */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4 flex flex-col items-center pointer-events-auto">
-        {!isFinished ? (
+        {loading ? (
+          <div className="rounded-2xl bg-white/80 backdrop-blur-md p-5 text-center text-slate-700 shadow-xl border border-white/40">
+            <p className="text-sm font-medium animate-pulse">Loading questions from API...</p>
+          </div>
+        ) : !isFinished && currentQ && currentAnswerOptions ? (
           <QuestionBox
             key={currentQ.id}
             question={currentQ.question}
-            answerOptions={currentQ.options}
+            answerOptions={currentAnswerOptions}
             questionNumber={currentIndex + 1}
-            totalQuestions={SAMPLE_QUESTIONS.length}
+            totalQuestions={questions.length}
             onSubmitAnswer={handleSubmitAnswer}
             defaultCollapsed={false}
           />
@@ -132,16 +167,21 @@ export default function Home() {
             </div>
             <h2 className="text-lg font-bold">All Questions Completed!</h2>
             <p className="text-xs text-slate-500 mt-1 mb-4">
-              Thank you for contributing to OpenStreetMap data validation.
+              Answers have been submitted to the database for cross-verification.
             </p>
 
             <div className="text-left bg-slate-50 rounded-xl p-3 mb-4 space-y-2 border border-slate-200/80 text-xs">
               {recordedAnswers.map((item, idx) => (
-                <div key={idx} className="flex justify-between gap-2">
+                <div key={idx} className="flex justify-between items-center gap-2">
                   <span className="text-slate-600 truncate flex-1">{item.question}</span>
-                  <span className="font-semibold text-emerald-700 flex-shrink-0">
-                    {item.answer}
-                  </span>
+                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                    <span className="font-semibold text-emerald-700">{item.answer}</span>
+                    {item.verified && (
+                      <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded font-bold">
+                        Verified
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
