@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
+import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import type AnswerOptions from "../types/answers";
 
 type QuestionBoxProps = {
@@ -20,10 +21,38 @@ export default function QuestionBox({
 }: QuestionBoxProps) {
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [isCustomMode, setIsCustomMode] = useState(false);
+  const [customAnswer, setCustomAnswer] = useState("");
+  const customInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isCustomMode) {
+      customInputRef.current?.focus();
+    }
+  }, [isCustomMode]);
+
+  const effectiveAnswer = isCustomMode
+    ? customAnswer.trim() || null
+    : selectedAnswer;
+
+  const handleSelectPreset = (option: string) => {
+    setIsCustomMode(false);
+    setSelectedAnswer(option);
+  };
+
+  const handleToggleCustom = () => {
+    setIsCustomMode((prev) => {
+      const next = !prev;
+      if (next) {
+        setSelectedAnswer(null);
+      }
+      return next;
+    });
+  };
 
   const handleSubmit = () => {
-    if (selectedAnswer && onSubmitAnswer) {
-      onSubmitAnswer(selectedAnswer);
+    if (effectiveAnswer && onSubmitAnswer) {
+      onSubmitAnswer(effectiveAnswer);
     }
   };
 
@@ -67,9 +96,23 @@ export default function QuestionBox({
       >
         <div className="overflow-hidden">
           <div className="px-4 pb-4 pt-1 border-t border-slate-200/60">
-            <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2 mt-1">
-              Select an option
-            </p>
+            <div className="flex items-center justify-between mb-2 mt-1">
+              <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Select an option
+              </p>
+              <button
+                type="button"
+                onClick={handleToggleCustom}
+                className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
+                  isCustomMode
+                    ? "bg-blue-100 text-blue-700"
+                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+                }`}
+              >
+                <EditRoundedIcon sx={{ fontSize: 13 }} />
+                <span>{isCustomMode ? "Cancel custom" : "Custom"}</span>
+              </button>
+            </div>
 
             {/* Answer Options Grid */}
             <div
@@ -78,12 +121,12 @@ export default function QuestionBox({
               }`}
             >
               {answerOptions.options.map((option) => {
-                const isSelected = selectedAnswer === option;
+                const isSelected = !isCustomMode && selectedAnswer === option;
                 return (
                   <button
                     key={option}
                     type="button"
-                    onClick={() => setSelectedAnswer(option)}
+                    onClick={() => handleSelectPreset(option)}
                     className={`py-2.5 px-3.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer text-center select-none ${
                       isSelected
                         ? "bg-blue-600 text-white shadow-md ring-2 ring-blue-400"
@@ -96,22 +139,42 @@ export default function QuestionBox({
               })}
             </div>
 
+            {/* Optional Custom Answer Input */}
+            {isCustomMode && (
+              <div className="mt-2.5">
+                <input
+                  ref={customInputRef}
+                  type="text"
+                  value={customAnswer}
+                  onChange={(e) => setCustomAnswer(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && effectiveAnswer) {
+                      e.preventDefault();
+                      handleSubmit();
+                    }
+                  }}
+                  placeholder="Enter a custom answer (e.g., single white line)..."
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white text-slate-900 border border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                />
+              </div>
+            )}
+
             {/* Submit Action Row with Green Rounded MUI Right Arrow Button */}
             <div className="mt-3.5 flex items-center justify-between pt-3 border-t border-slate-200/60">
               <span className="text-xs text-slate-500 font-medium truncate max-w-[280px]">
-                {selectedAnswer ? (
+                {effectiveAnswer ? (
                   <span>
-                    Selected: <strong className="text-slate-800">{selectedAnswer}</strong>
+                    Selected: <strong className="text-slate-800">{effectiveAnswer}</strong>
                   </span>
                 ) : (
-                  "Select an answer to continue"
+                  "Select or enter an answer to continue"
                 )}
               </span>
 
               <button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!selectedAnswer}
+                disabled={!effectiveAnswer}
                 aria-label="Submit answer"
                 className="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-200 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-emerald-500 disabled:active:scale-100 cursor-pointer flex-shrink-0"
               >

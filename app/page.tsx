@@ -4,9 +4,11 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import QuestionBox from "./components/questionBox";
 import StreetView from "./components/streetView";
+import LocationSidebar from "./components/locationSidebar";
 import AnswerOptions from "./types/answers";
 import type { QuestionRecord } from "./types/question";
 import { getDefaultActiveCategories } from "./config/features";
+import { extractLocationLabel } from "./lib/locationLabel";
 
 export default function Home() {
   const [questions, setQuestions] = useState<QuestionRecord[]>([]);
@@ -66,6 +68,11 @@ export default function Home() {
   };
 
   const currentQ = questions[currentIndex];
+
+  const currentLocationLabel = useMemo(() => {
+    if (!currentQ) return "";
+    return extractLocationLabel(currentQ.question, currentQ.lat, currentQ.lng);
+  }, [currentQ]);
 
   const currentAnswerOptions = useMemo(() => {
     if (!currentQ) return null;
@@ -163,6 +170,15 @@ export default function Home() {
           </div>
         )}
       </header>
+
+      {/* Collapsible Left Map Sidebar */}
+      {currentQ && !isFinished && (
+        <LocationSidebar
+          lat={currentQ.lat}
+          lng={currentQ.lng}
+          locationLabel={currentLocationLabel}
+        />
+      )}
 
       {/* ALWAYS CENTERED IN THE MIDDLE BOTTOM */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4 flex flex-col items-center pointer-events-auto">
