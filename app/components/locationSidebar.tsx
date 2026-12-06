@@ -39,6 +39,12 @@ export default function LocationSidebar({
         zoom: 17,
         zoomControl: true,
         attributionControl: false,
+        dragging: false,
+        boxZoom: false,
+        keyboard: false,
+        scrollWheelZoom: "center",
+        doubleClickZoom: "center",
+        touchZoom: "center",
       });
 
       leaflet
