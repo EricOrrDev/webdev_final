@@ -134,8 +134,8 @@ export default function Home() {
       )}
 
       {/* Minimal Top Bar */}
-      <header className="relative z-20 flex items-center justify-between gap-4 text-white pointer-events-auto">
-        <div className="bg-slate-900/75 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/10 shadow-lg">
+      <header className="relative z-20 flex items-start justify-between gap-4 text-white pointer-events-none">
+        <div className="mt-[76px] bg-slate-900/75 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/10 shadow-lg pointer-events-auto">
           <p className="text-xs font-semibold text-white">
             Bend, OR
             {currentQ ? ` - ${currentIndex + 1} of ${questions.length}` : ""}
@@ -149,7 +149,7 @@ export default function Home() {
 
         {/* Minimal Progress Dots */}
         {questions.length > 0 && (
-          <div className="hidden sm:flex items-center gap-1.5 bg-slate-900/75 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/10 shadow-lg">
+          <div className="hidden sm:flex items-center gap-1.5 bg-slate-900/75 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/10 shadow-lg pointer-events-auto">
             {questions.slice(0, 15).map((_, i) => (
               <span
                 key={i}

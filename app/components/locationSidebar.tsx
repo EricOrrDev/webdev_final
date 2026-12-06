@@ -107,7 +107,7 @@ export default function LocationSidebar({
 
   return (
     <aside
-      className="fixed top-24 left-6 z-40 pointer-events-none"
+      className="fixed top-[168px] left-6 z-40 pointer-events-none"
       aria-label="Location map sidebar"
     >
       {/* Collapsed toggle pill */}
